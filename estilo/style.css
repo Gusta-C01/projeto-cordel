@@ -1,0 +1,111 @@
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Google+Sans+Flex&family=Passion+One:wght@400;700;900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Google+Sans+Flex&family=Passion+One:wght@400;700;900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sriracha&display=swap');
+
+:root{
+    --fonte1:Verdana, Geneva, Tahoma, sans-serif;
+    --fonte2:'Passion One' ,cursive;
+    --fonte3: 'Sriracha', cursive;
+
+}
+
+* {
+    margin: 0px;
+    padding: 0px;
+    font-size: 1em;
+}
+
+html, body {
+    min-height: 100vh;
+    background-color: darkgray;
+    font-family: var(--fonte1);
+}
+
+header {
+    background-color: black;
+    color: white;
+    text-align: center;
+}
+
+header > h1 {
+    padding-top: 50px;
+    font-variant: small-caps; /* deixa só a primeira letra em maiusculo */
+    font-family: var(--fonte2);
+    font-size: 10vw;
+}
+header > p {
+    padding: 50px;
+
+}
+
+header a, footer a {
+    color: white;
+    text-decoration: none;
+    font-weight: bolder;
+    
+}
+
+header a:hover, footer a:hover {
+    text-decoration: underline; /* deixa uma linha debaixo da palavra ao passar o mause*/
+}
+
+/* Regras aplicadas a TODAS as seções (normais e com imagem) */
+section {
+    padding-top: 10vh;    /* Espaçamento interno superior proporcional a 10% da altura da tela (Viewport Height) */
+    padding-bottom: 10vh; /* Espaçamento interno inferior de 10% da altura da tela, dando respiro entre as estrofes */
+    line-height: 2em;     /* Altura da linha igual a 2x o tamanho da fonte atual (evita que os versos fiquem colados) */
+    padding-left: 30px;   /* Afasta o texto 30px da borda esquerda para não encostar no canto da janela */
+    font-family: var(--fonte3);
+    font-size: 3.5vw;
+}
+
+section > p {
+    padding-bottom: 2em; /* vai criar um espaço entre os paragrafos */
+}
+
+section.normal {
+    background-color: white;
+    color: black;
+}
+
+section.imagem {
+    background-color: rgb(51, 51, 51);
+    color: white;
+    box-shadow: inset 6px 6px 13px 0px rgb(0, 0,0,0.473);
+    /* cover: Amplia ou reduz a imagem mantendo a proporção original até preencher 100% da área, 
+    evitando que a foto fique esticada ou achatada (corta as sobras das bordas se precisar). */
+    background-size: cover;
+
+    /* fixed: Trava a imagem de fundo na tela do navegador (viewport) em vez de deixá-la rolar junto com o texto. 
+    É essa linha que cria o efeito Parallax (a página desliza como uma janela por cima da foto parada). */
+    background-attachment: fixed;
+
+}
+
+section.imagem > p {
+    display: inline-block;
+    padding: 5px;
+    background-color: rgba(0, 0, 0, 0.377);/* deixa o fundo do paragrafo preto */
+    text-shadow: 1px 1px 0px black;
+}
+
+section#img01{
+    /* '../' (origem Linux/Unix, igual ao comando 'cd ..') volta um nível de pasta.
+       Usado quando o arquivo CSS está dentro de uma subpasta (ex: estilo/style.css)
+       e precisa sair dela para encontrar a pasta 'imagens/' na raiz do projeto. */
+    background-image: url('../imagens/background001.jpg');
+    background-position: right center;
+}
+
+section#img02{
+    /* Mesmo caminho relativo: sai da pasta do CSS (../) e entra na pasta 'imagens/' */
+    background-image: url('../imagens/background002.jpg');
+}
+
+footer {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
